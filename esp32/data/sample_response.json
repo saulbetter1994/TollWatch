@@ -1,0 +1,49 @@
+{
+  "_comment": "Sample API response from HKeMobility tunnel toll endpoint",
+  "_endpoint": "GET https://www.hkemobility.gov.hk/api/drss/toll/rate?tunnel=cht&vehicleType=all&date=2026-03-30+08:30",
+  "_headers_required": {
+    "Referer": "https://www.hkemobility.gov.hk/en/toll-rate"
+  },
+  "_vehicle_keys": {
+    "mc":    "Motorcycle",
+    "pc":    "Private Car  ← TollWatch uses this field",
+    "taxi":  "Taxi (fixed rate all day)",
+    "other": "Commercial vehicles (fixed rate all day)"
+  },
+
+  "cht_peak_example": {
+    "mc": 8.0,
+    "pc": 40.0,
+    "taxi": 25.0,
+    "other": 50.0
+  },
+
+  "cht_offpeak_example": {
+    "mc": 8.0,
+    "pc": 20.0,
+    "taxi": 25.0,
+    "other": 50.0
+  },
+
+  "ehc_example": {
+    "mc": 8.0,
+    "pc": 25.0,
+    "taxi": 25.0,
+    "other": 50.0
+  },
+
+  "whc_example": {
+    "mc": 8.0,
+    "pc": 60.0,
+    "taxi": 25.0,
+    "other": 50.0
+  },
+
+  "_notes": [
+    "Private car (pc) rates vary by time of day under the dynamic toll scheme (launched Dec 17 2023).",
+    "Taxi and 'other' vehicle rates are fixed throughout the day.",
+    "Three separate API calls are made — one per tunnel (cht / ehc / whc).",
+    "The 'date' parameter must be the LOCAL HK time (UTC+8) you want the rate for.",
+    "Rate transitions happen at 2-minute intervals during peak/off-peak changeover periods."
+  ]
+}
